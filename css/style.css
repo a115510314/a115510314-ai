@@ -1,0 +1,44 @@
+html {
+    scroll-behavior: smooth;
+}
+h1 {
+    font-size: 50px;
+    color: darkred;
+    font-family: 標楷體;
+    text-align: center;
+}
+h2 {
+    text-align: center;
+}
+#b1{
+    color: antiquewhite;
+}
+#b2{
+    color: aquamarine;
+}
+th, td{
+       border-color: blue;
+       border: 2px solid brown;
+       padding: 10px;
+}
+th {
+    background-color: aqua;
+}
+td {
+    background-color: azure;
+}
+table {
+        width: 50%
+}
+.navl ul li {
+    list-style-type: none;
+    
+}
+.navl ul {
+    background-color: cadetblue;
+    padding: 4px;
+    margin: 0;
+}
+.navl ul li a {
+    color: rebeccapurple
+}

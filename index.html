@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>艾倫·圖靈｜計算理論與人工智慧 App</title>
+  <meta name="description" content="致敬電腦科學之父與人工智慧之父艾倫·圖靈：生平簡介、互動式圖靈機模擬、台北101活動資訊、紀念商店與影音資料。" />
+  <meta name="theme-color" content="#09131c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="艾倫圖靈" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="艾倫·圖靈｜計算理論與人工智慧 App" />
+  <meta property="og:description" content="探索艾倫·圖靈生平、互動圖靈機、活動倒數與經典紀念商品。" />
+  <meta property="og:image" content="images/turing_banner.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- Sticky Top App Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" data-nav="home" aria-label="回到首頁">
+        <img class="brand-icon" src="icons/icon-192.png" alt="Turing App Logo" width="34" height="34" />
+        <span class="brand-text">
+          <span class="brand-title">艾倫·圖靈</span>
+          <span class="brand-sub">Alan Turing App</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <button type="button" data-nav="home"><i class="bi bi-house-door"></i> 首頁</button>
+        <button type="button" data-nav="bio"><i class="bi bi-cpu"></i> 生平與圖靈機</button>
+        <button type="button" data-nav="event"><i class="bi bi-calendar-event"></i> 活動</button>
+        <button type="button" data-nav="shop"><i class="bi bi-bag"></i> 商店</button>
+        <button type="button" data-nav="video"><i class="bi bi-play-btn"></i> 影音</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="installBtn" class="install-pill" aria-label="安裝 App">
+          <i class="bi bi-download" aria-hidden="true"></i> 安裝
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="切換深淺主題">
+          <i class="bi bi-sun-fill" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="openCartBtn" class="icon-btn" aria-label="開啟購物車">
+          <i class="bi bi-bag-fill" aria-hidden="true"></i>
+          <span id="cartBadge" class="cart-badge is-empty">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ====================================================================
+         VIEW: HOME
+         ==================================================================== -->
+    <section id="view-home" class="view is-active" aria-label="首頁">
+      <div id="heroCarousel" class="hero-carousel" aria-roledescription="carousel" aria-label="艾倫圖靈精選畫面">
+        <div id="carouselTrack" class="carousel-track">
+          <div class="carousel-slide">
+            <img src="picture/G1.jpg" alt="布萊切利園與恩尼格瑪密碼研究場景" />
+            <div class="carousel-scrim">
+              <span class="carousel-tag">Bletchley Park · 1945</span>
+              <h1 class="carousel-title">電腦科學與人工智慧之父</h1>
+              <p class="carousel-desc">從恩尼格瑪密碼破解到通用圖靈機，奠定現代數位世界的基石。</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img src="picture/G2.jpg" alt="艾倫圖靈於黑板前推導通用圖靈機理論" loading="lazy" />
+            <div class="carousel-scrim">
+              <span class="carousel-tag">Universal Machine · 1943</span>
+              <h2 class="carousel-title">純粹邏輯打造的計算藍圖</h2>
+              <p class="carousel-desc">用簡單的讀寫與狀態轉換，定義人類世界可計算問題的邊界。</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img src="picture/G3.jpg" alt="恩尼格瑪密碼機破解實作" loading="lazy" />
+            <div class="carousel-scrim">
+              <span class="carousel-tag">Enigma Decryption · 1944</span>
+              <h2 class="carousel-title">機器能思考嗎？</h2>
+              <p class="carousel-desc">1950 年圖靈測試啟發跨越世代的人工智慧哲學與工程探索。</p>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="carouselPrev" class="carousel-arrow prev" aria-label="上一張">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button type="button" id="carouselNext" class="carousel-arrow next" aria-label="下一張">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <div class="carousel-dots" role="tablist" aria-label="輪播指示點">
+          <button type="button" class="carousel-dot is-active" aria-label="第 1 張"></button>
+          <button type="button" class="carousel-dot" aria-label="第 2 張"></button>
+          <button type="button" class="carousel-dot" aria-label="第 3 張"></button>
+        </div>
+      </div>
+
+      <!-- Quick App Tiles -->
+      <div class="quick-grid" aria-label="快速功能">
+        <button type="button" class="quick-tile" data-nav="bio">
+          <i class="bi bi-person-badge"></i>
+          <span>生平簡介</span>
+        </button>
+        <button type="button" class="quick-tile" data-nav="bio" data-scroll="tm-section">
+          <i class="bi bi-cpu"></i>
+          <span>互動圖靈機</span>
+        </button>
+        <button type="button" class="quick-tile" data-nav="event">
+          <i class="bi bi-geo-alt"></i>
+          <span>活動地圖</span>
+        </button>
+        <button type="button" class="quick-tile" data-nav="shop">
+          <i class="bi bi-bag-heart"></i>
+          <span>紀念商店</span>
+        </button>
+      </div>
+
+      <!-- Classic Quote -->
+      <blockquote class="quote-card" style="margin-inline: 0;">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <div>
+          <p class="quote-text">我們只能看見眼前不遠處的景象，但我們可以清楚看見，那裡還有許多需要我們去做的事。</p>
+          <footer class="quote-author">— Alan Mathison Turing (1912–1954)</footer>
+        </div>
+      </blockquote>
+
+      <!-- Explore Highlights -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Explore</div>
+          <h2 class="section-title">專題精選導覽</h2>
+        </div>
+      </div>
+      <div class="home-grid">
+        <article class="card mini-feature" data-nav="bio" role="button" tabindex="0">
+          <img class="mini-feature-img" src="picture/images.jpg" alt="艾倫·圖靈肖像" loading="lazy" />
+          <div>
+            <span class="chip">人物傳記</span>
+            <h3>艾倫·圖靈</h3>
+            <p>英國數學家、密碼分析學家，被譽為電腦科學之父與人工智慧之父。</p>
+          </div>
+        </article>
+        <article class="card mini-feature" data-nav="bio" data-scroll="tm-section" role="button" tabindex="0">
+          <img class="mini-feature-img" src="picture/images2.jpg" alt="Bombe 解密機" loading="lazy" />
+          <div>
+            <span class="chip chip-green"><i class="bi bi-play-circle"></i> 可互動</span>
+            <h3>圖靈機模擬器</h3>
+            <p>1936 年提出的數學運算模型，點此親自操作二進位紙帶運算！</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Featured Shop Strip -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Memorial Shop</div>
+          <h2 class="section-title">精選圖靈周邊</h2>
+        </div>
+        <button type="button" class="text-link-btn" data-nav="shop">
+          全部商品 <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+      <div id="homeProductStrip" class="h-scroll"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW: BIO & TURING MACHINE
+         ==================================================================== -->
+    <section id="view-bio" class="view" aria-label="生平與圖靈機">
+      <article id="a1" class="card profile-card">
+        <div class="profile-media">
+          <img src="picture/images.jpg" alt="Alan Mathison Turing" />
+        </div>
+        <div class="profile-body">
+          <div class="profile-meta">
+            <span class="chip">1912 – 1954</span>
+            <span class="chip chip-green">電腦科學之父</span>
+          </div>
+          <h1>艾倫·圖靈</h1>
+          <p>
+            艾倫·麥席森·圖靈（Alan Mathison Turing，1912年6月23日—1954年6月7日）是英國著名的數學家、邏輯學家、密碼分析學家與電腦科學家。
+          </p>
+          <p>
+            他被公認為「電腦科學之父」與「人工智慧之父」，其提出的理論與模型奠定了現代通用電腦與 AI 發展的基石。
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+            <a href="https://zh.wikipedia.org/zh-tw/%E8%89%BE%E4%BC%A6%C2%B7%E5%9B%BE%E7%81%B5" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i class="bi bi-book"></i> 維基百科
+            </a>
+            <button type="button" class="btn btn-outline btn-sm" data-nav="video">
+              <i class="bi bi-play-btn"></i> 觀看影音資料
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Timeline</div>
+          <h2 class="section-title">重要里程碑</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1936</div>
+          <h4>提出「圖靈機」概念</h4>
+          <p>發表《論可計算數》，定義通用計算模型，成為現代程式電腦的理論原型。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1939 – 1945</div>
+          <h4>布萊切利園破解恩尼格瑪</h4>
+          <p>設計 Bombe 機電裝置協助破譯德軍加密電報，為二戰勝利作出關鍵貢獻。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1950</div>
+          <h4>發表《計算機器與智能》</h4>
+          <p>提出「機器能思考嗎？」與著名的圖靈測試（Turing Test），開啟 AI 紀元。</p>
+        </div>
+      </div>
+
+      <div id="tm-section" class="section-head">
+        <div>
+          <div class="section-eyebrow">Computing Model</div>
+          <h2 class="section-title">圖靈機</h2>
+        </div>
+      </div>
+
+      <article class="card profile-card" style="margin-bottom: 16px;">
+        <div class="profile-media">
+          <img src="picture/images2.jpg" alt="Turing Machine / Bombe" style="aspect-ratio:4/3; max-width:100%;" />
+        </div>
+        <div class="profile-body">
+          <h2 style="margin:0; font-family:var(--font-serif);">現代電腦的科學藍圖</h2>
+          <p>
+            圖靈機（Turing Machine）並不是一台真正由金屬或齒輪做出來的「實體機器」，而是一個在 1936 年由艾倫·圖靈提出的數學運算模型（或稱思想實驗）。
+          </p>
+          <p>
+            它在實體電腦還不存在的年代，就用純數學與邏輯證明了「只要透過簡單的機械式步驟，就能解決人類世界的所有計算問題」。
+          </p>
+        </div>
+      </article>
+
+      <!-- Interactive Binary Increment Turing Machine -->
+      <div class="tm-card" aria-label="互動式圖靈機模擬器">
+        <div class="tm-header">
+          <div>
+            <div class="section-eyebrow">Interactive Lab</div>
+            <h3 style="margin:0; font-family:var(--font-serif); font-size:1.15rem;">二進位 +1 圖靈機紙帶模擬</h3>
+          </div>
+          <span id="tmState" class="tm-state-pill">q0 · 向右尋尾</span>
+        </div>
+
+        <p style="margin:0 0 12px; font-size:0.84rem; color:#98abbc;">
+          點擊任意格子可切換 <code style="color:#ebd09b;">0 / 1</code>，按下「自動執行」觀察讀寫頭如何從左向右找尾端並完成二進位進位加 1。
+        </p>
+
+        <div class="tm-tape-wrap">
+          <div id="tmTape" class="tm-tape" role="group" aria-label="圖靈機紙帶"></div>
+        </div>
+
+        <div class="tm-readout">
+          <span>步數：<strong id="tmSteps">0</strong></span>
+          <span>數值：<strong id="tmDecimal">01011₂ = 11</strong></span>
+        </div>
+
+        <div class="tm-controls">
+          <button type="button" id="tmRunBtn" class="btn btn-primary btn-sm">
+            <i class="bi bi-play-fill"></i> 自動執行
+          </button>
+          <button type="button" id="tmStepBtn" class="btn btn-outline btn-sm" style="color:#eef2f5; border-color:rgba(212,175,106,0.45);">
+            <i class="bi bi-skip-forward-fill"></i> 單步
+          </button>
+          <button type="button" id="tmResetBtn" class="btn btn-outline btn-sm" style="color:#eef2f5; border-color:rgba(212,175,106,0.28);">
+            <i class="bi bi-arrow-counterclockwise"></i> 重置
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW: EVENT
+         ==================================================================== -->
+    <section id="view-event" class="view" aria-label="活動資訊">
+      <div class="countdown-card">
+        <div class="countdown-label">Countdown to 2030/01/01 12:00 (GMT+8)</div>
+        <h1 style="margin:6px 0 0; font-family:var(--font-serif); font-size:1.5rem; color:#fff;">專題展演活動倒數</h1>
+        <div class="countdown-grid">
+          <div class="cd-box"><div id="cdDays" class="cd-num">--</div><div class="cd-unit">天</div></div>
+          <div class="cd-box"><div id="cdHours" class="cd-num">--</div><div class="cd-unit">時</div></div>
+          <div class="cd-box"><div id="cdMins" class="cd-num">--</div><div class="cd-unit">分</div></div>
+          <div class="cd-box"><div id="cdSecs" class="cd-num">--</div><div class="cd-unit">秒</div></div>
+        </div>
+      </div>
+
+      <div class="event-layout">
+        <div class="card card-pad">
+          <div class="section-eyebrow">Details</div>
+          <h2 class="section-title" style="margin-bottom:14px;">活動場次資訊</h2>
+
+          <div class="info-list">
+            <div class="info-row">
+              <i class="bi bi-calendar3" aria-hidden="true"></i>
+              <div>
+                <div class="info-row-label">日期</div>
+                <div class="info-row-value">2030/01/01</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <div>
+                <div class="info-row-label">時間</div>
+                <div class="info-row-value">12:00 (GMT+8)</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+              <div>
+                <div class="info-row-label">地點</div>
+                <div class="info-row-value">台北101</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <i class="bi bi-send-fill" aria-hidden="true"></i>
+              <div>
+                <div class="info-row-label">交通方式</div>
+                <div class="info-row-value">直升機</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-actions">
+            <a href="https://maps.app.goo.gl/jPSoi2mzEjdNodiZ8" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i class="bi bi-map"></i> 開啟地圖
+            </a>
+            <button type="button" id="icsBtn" class="btn btn-outline btn-sm">
+              <i class="bi bi-calendar-plus"></i> 加入行事曆
+            </button>
+          </div>
+          <button type="button" id="copyEventBtn" class="btn btn-outline btn-sm btn-block" style="margin-top:10px;">
+            <i class="bi bi-clipboard"></i> 複製完整活動資訊
+          </button>
+        </div>
+
+        <div class="card" style="padding:8px;">
+          <iframe
+            class="map-frame"
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3615.018067831095!2d121.5612465!3d25.0334609!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442abb6e9d93249%3A0xd508f7b3aa02d931!2z5Y-w5YyXMTAx6KeA5pmv5Y-w!5e0!3m2!1szh-TW!2stw!4v1795657020960!5m2!1szh-TW!2stw"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="台北101 地圖"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW: SHOP
+         ==================================================================== -->
+    <section id="view-shop" class="view" aria-label="艾倫圖靈紀念商店">
+      <div class="shop-banner">
+        <img src="images/turing_banner.jpg" alt="艾倫圖靈紀念商店橫幅" />
+      </div>
+
+      <div class="pillar-grid">
+        <article class="card pillar-card">
+          <div class="pillar-icon"><i class="bi bi-braces"></i></div>
+          <div>
+            <h3>經典計算思維</h3>
+            <p>致敬電腦科學之父的偉大成就，融合圖靈機、二進位與邏輯演算法美感。</p>
+          </div>
+        </article>
+        <article class="card pillar-card">
+          <div class="pillar-icon"><i class="bi bi-gear-wide-connected"></i></div>
+          <div>
+            <h3>二戰解密工藝</h3>
+            <p>靈感取自恩尼格瑪密碼機（Enigma）與 Bombe 破解機的精密機械細節。</p>
+          </div>
+        </article>
+        <article class="card pillar-card">
+          <div class="pillar-icon"><i class="bi bi-stars"></i></div>
+          <div>
+            <h3>人工智慧先驅</h3>
+            <p>結合圖靈測試（Turing Test）經典哲學，適合工程師與科技迷收藏。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="shop-slogan">「機器能思考嗎？」讓科學精神融入生活</div>
+
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Featured Products</div>
+          <h2 class="section-title">精選圖靈商品</h2>
+        </div>
+        <span class="chip chip-green">滿 NT$ 1,500 免運</span>
+      </div>
+
+      <div id="shopProductsGrid" class="products-grid"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW: VIDEO
+         ==================================================================== -->
+    <section id="view-video" class="view" aria-label="影音資料">
+      <div class="section-head" style="margin-top:4px;">
+        <div>
+          <div class="section-eyebrow">Screening Room</div>
+          <h1 class="section-title" style="font-size:1.55rem;">影像資料 · 模仿遊戲</h1>
+        </div>
+        <span class="chip">The Imitation Game</span>
+      </div>
+
+      <div class="video-stage">
+        <video src="video/The%20Imitation%20Game.mp4" poster="picture/G1.jpg" controls playsinline preload="metadata">
+          您的瀏覽器不支援影片播放。
+        </video>
+      </div>
+
+      <div class="card card-pad" style="margin-top:16px;">
+        <h2 style="margin:0 0 8px; font-family:var(--font-serif); font-size:1.15rem;">關於這段影像</h2>
+        <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">
+          呈現艾倫·圖靈在二戰期間破解恩尼格瑪密碼機（Enigma）與思考「機器能否思考」的經典氛圍，點擊播放鈕可全螢幕觀賞。
+        </p>
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-primary btn-sm" data-nav="bio">
+            <i class="bi bi-cpu"></i> 探索圖靈機理論
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" data-nav="shop">
+            <i class="bi bi-bag"></i> 前往紀念商店
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Footer -->
+    <footer id="contact" class="app-footer">
+      <h4>Alan Mathison Turing · 計算理論與人工智慧專題</h4>
+      <p>「我們只能看見眼前不遠處的景象，但我們可以清楚看見，那裡還有許多需要我們去做的事。」</p>
+      <p>
+        聯絡信箱：<a href="mailto:a115510314@gm7.usc.edu.tw">a115510314@gm7.usc.edu.tw</a>
+        <span style="margin:0 6px;">|</span>
+        活動場地：台北101（GMT+8）
+      </p>
+      <div class="social-row">
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+        <a href="https://github.com/a115510314/A115510314-final" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+      </div>
+      <p style="font-size:0.76rem; opacity:0.8;">&copy; 2026 A115510314呂學義 · 專題展示 App</p>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="tabbar" aria-label="行動裝置底部導覽">
+    <button type="button" class="tab-btn is-active" data-nav="home">
+      <i class="bi bi-house-door-fill"></i>
+      <span>首頁</span>
+    </button>
+    <button type="button" class="tab-btn" data-nav="bio">
+      <i class="bi bi-cpu-fill"></i>
+      <span>生平</span>
+    </button>
+    <button type="button" class="tab-btn" data-nav="event">
+      <i class="bi bi-calendar-event-fill"></i>
+      <span>活動</span>
+    </button>
+    <button type="button" class="tab-btn" data-nav="shop">
+      <i class="bi bi-bag-fill"></i>
+      <span>商店</span>
+    </button>
+    <button type="button" class="tab-btn" data-nav="video">
+      <i class="bi bi-play-btn-fill"></i>
+      <span>影音</span>
+    </button>
+  </nav>
+
+  <!-- Shopping Cart Sheet / Drawer -->
+  <div id="cartBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
+  <aside id="cartSheet" class="cart-sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="cartTitle"><i class="bi bi-bag-check" style="color:var(--gold); margin-right:6px;"></i>我的購物車</h3>
+      <button type="button" id="closeCartBtn" class="icon-btn" aria-label="關閉購物車">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div id="cartBody" class="sheet-body"></div>
+    <div id="cartFoot" class="sheet-foot" style="display:none;">
+      <div class="ship-meter">
+        <span id="shipText"></span>
+        <div class="ship-bar"><div id="shipFill" class="ship-bar-fill" style="width:0%;"></div></div>
+      </div>
+      <div class="summary-row">
+        <span style="color:var(--text-muted);">專題優惠已省</span>
+        <span id="cartSavings" style="color:var(--phosphor); font-family:var(--font-mono); font-weight:700;">- NT$ 0</span>
+      </div>
+      <div class="summary-row total">
+        <span>應付金額</span>
+        <span id="cartTotal">NT$ 0</span>
+      </div>
+      <button type="button" id="checkoutBtn" class="btn btn-primary btn-block">
+        <i class="bi bi-credit-card"></i> 模擬送出訂單
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

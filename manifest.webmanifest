@@ -1,0 +1,53 @@
+{
+  "name": "艾倫·圖靈 | 計算理論與人工智慧專題 App",
+  "short_name": "艾倫圖靈",
+  "description": "致敬電腦科學與人工智慧之父艾倫·圖靈：生平簡介、互動式圖靈機模擬、活動資訊、紀念商店與影音資料。",
+  "lang": "zh-Hant",
+  "start_url": "./#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#09131c",
+  "background_color": "#09131c",
+  "categories": ["education", "shopping"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "圖靈紀念商店",
+      "short_name": "商店",
+      "url": "./#shop",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "互動圖靈機",
+      "short_name": "圖靈機",
+      "url": "./#bio",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "活動資訊與地圖",
+      "short_name": "活動",
+      "url": "./#event",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
